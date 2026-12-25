@@ -148,6 +148,10 @@ class TestSchema:
         errors = validate_platform({"name": "t", "arch": "arm64", "engine": "bochs"})
         assert any("invalid engine" in e for e in errors)
 
+    def test_non_dict_platform(self):
+        from eosim.core.schema import validate_platform
+        errors = validate_platform(["esp32", "xtensa"])
+        assert errors == ["platform definition must be a mapping"]
 
 class TestScenarios:
     def test_wait_for_pass(self):

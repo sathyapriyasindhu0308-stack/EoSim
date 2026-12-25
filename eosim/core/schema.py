@@ -140,6 +140,9 @@ VALID_CLASSES = [
 
 
 def validate_platform(data: dict) -> list[str]:
+    if not isinstance(data, dict):
+        return ["platform definition must be a mapping"]
+
     errors = []
 
     if "name" not in data or not data.get("name"):
